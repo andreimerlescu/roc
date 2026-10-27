@@ -6,7 +6,7 @@ Supported agents are [opencode](https://opencode.ai), [goose](https://block.gith
 Supported models: [LM Studio](https://lmstudio.ai), [Ollama](https://ollama.com), any
 OpenAI-compatible API (local or public), or whatever the agent itself is logged in to.
 
-![Visitor Count](https://visitor-badge.laobi.icu/badge?page_id=andreimerlescu)
+![Unique](https://counthis.app/github?repository=andreimerlescu/roc&label=Unique) ![Visitors](https://counthis.app/g/qyjy5vwjtjgbjfzy)
 
 ```
 roc -write-dir ~/friends_of/planning -read-dir ~/work
