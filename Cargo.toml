@@ -1,8 +1,8 @@
 [package]
 name = "roc"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.99.1"
 description = "roc (run opencode container): launch AI coding agents (opencode, goose, claude code, codex) against LM Studio, Ollama or any OpenAI-compatible model inside a disposable Docker container with 1:1 host path mounts and a policy-enforced MCP gateway."
 license = "Apache-2.0"
 repository = "https://github.com/andreimerlescu/roc"
