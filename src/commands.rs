@@ -20,6 +20,12 @@ pub const DOCKERFILE: &str = include_str!("../docker/Dockerfile");
 /// The container entrypoint embedded in the binary.
 pub const ENTRYPOINT: &str = include_str!("../docker/entrypoint.sh");
 
+/// Other files the Dockerfile COPYs, written next to it for `-build-image`.
+pub const BUILD_FILES: &[(&str, &str)] = &[
+    ("mcp-d3-stdio.mjs", include_str!("../docker/mcp-d3-stdio.mjs")),
+    ("d3-svg.mjs", include_str!("../docker/d3-svg.mjs")),
+];
+
 /// Runs the requested command; returns the exit code.
 pub fn dispatch(args: Args) -> Result<i32> {
     let store = StateStore::new(cli::state_path(&args)?);
@@ -201,6 +207,9 @@ fn build_image(store: &StateStore, docker: &RealDocker, args: &Args) -> Result<i
     util::ensure_private_dir(&dir)?;
     std::fs::write(dir.join("Dockerfile"), DOCKERFILE)?;
     std::fs::write(dir.join("entrypoint.sh"), ENTRYPOINT)?;
+    for (name, body) in BUILD_FILES {
+        std::fs::write(dir.join(name), body)?;
+    }
     let mut cmd = std::process::Command::new(&docker.bin);
     cmd.args(["build", "--tag", &image]);
     if args.with_playwright {

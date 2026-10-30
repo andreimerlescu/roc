@@ -167,7 +167,7 @@ pub struct Args {
     #[arg(long, num_args = 0.., value_name = "ACTION")]
     pub mcp: Option<Vec<String>>,
 
-    /// Enable MCP stacks (CSV): frontend, nextjs, wails, ios, data, research, github
+    /// Enable MCP stacks (CSV): frontend, nextjs, wails, ios, data, dataviz, research, github
     #[arg(long, value_name = "CSV")]
     pub stack: Vec<String>,
 

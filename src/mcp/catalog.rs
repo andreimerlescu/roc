@@ -226,6 +226,26 @@ pub fn entries() -> Vec<Entry> {
             ),
         },
         Entry {
+            name: "d3",
+            category: "docs",
+            docs: "https://github.com/andreimerlescu/mcp-d3-server",
+            secrets: NO_SECRETS,
+            host_needs: &[],
+            image_needs: Some("d3"),
+            default_on: false,
+            default_present: false,
+            server: McpServer {
+                env: map(&[("D3_REPO", "${D3_REPO}")]),
+                ..stdio(
+                    Container,
+                    "D3.js docs search, the D3 v7 API reference and chart templates, for data visualizations and documentation diagrams",
+                    "node",
+                    &["/opt/mcp-d3-server/stdio.mjs"],
+                    "Before writing D3 code, check the API: read-d3-api gives D3 v7's own reference for a module (d3-scale/band, d3-shape/stack, d3-hierarchy/treemap); search-d3-docs and d3-topic search the bundled docs and gallery, whose examples are often D3 v3-v5 and must be checked against read-d3-api. recommend-chart suggests a chart type; generate-d3-chart has bar and line templates only. For diagrams in Markdown, write a chart module and render it with the d3-svg command to a static .svg.",
+                )
+            },
+        },
+        Entry {
             name: "shadcn",
             category: "ui",
             docs: "https://ui.shadcn.com/docs/mcp",
@@ -539,6 +559,11 @@ pub const STACKS: &[Stack] = &[
         name: "data",
         summary: "a SQL database (DATABASE_URL) and persistent memory",
         servers: &["database", "memory"],
+    },
+    Stack {
+        name: "dataviz",
+        summary: "D3.js charts and documentation diagrams: the D3 reference, library docs and a browser to check them",
+        servers: &["d3", "context7", "chrome-devtools"],
     },
     Stack {
         name: "research",

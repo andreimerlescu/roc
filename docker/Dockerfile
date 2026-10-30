@@ -27,11 +27,13 @@ ARG GOOSE_VERSION=1.52.0
 ARG WITH_PLAYWRIGHT=0
 ARG GOPLS_VERSION=latest
 ARG TARGETARCH
+ARG MCP_D3_REF=v0.0.1
+ARG D3_VERSION=v7.9.0
 
 LABEL org.opencontainers.image.title="roc-agent" \
       org.opencontainers.image.source="https://github.com/andreimerlescu/roc" \
       org.opencontainers.image.licenses="Apache-2.0" \
-      roc.features="uv,gopls,graphicle" \
+      roc.features="uv,gopls,graphicle,d3" \
       roc.with_playwright="${WITH_PLAYWRIGHT}"
 
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -40,7 +42,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         bash bzip2 ca-certificates curl file git jq less make nano openssh-client \
-        procps ripgrep fd-find tree unzip xz-utils zip libgtk-4-dev \
+        procps ripgrep fd-find tree unzip xz-utils zip libgtk-4-dev gnupg2 \
         libwebkitgtk-6.0-dev libxcb1 libdbus-1-3 build-essential \
         pkg-config libssl-dev libjpeg-dev python3 python3-pip python3-venv \
         php-cli php-mbstring php-xml php-curl \
@@ -85,6 +87,21 @@ RUN set -eux; \
     install -m 0755 /root/.local/bin/graphicle /root/.local/bin/graphicle-graph /usr/local/bin/; \
     rm -rf /root/.local/bin/graphicle /root/.local/bin/graphicle-graph; \
     graphicle --version
+
+RUN set -eux; \
+    git clone --quiet --depth 1 --branch "${MCP_D3_REF}" \
+        https://github.com/andreimerlescu/mcp-d3-server.git /opt/mcp-d3-server; \
+    cd /opt/mcp-d3-server; \
+    npm ci --no-audit --no-fund; npm run build; npm prune --omit=dev --no-audit --no-fund; \
+    rm -rf .git src; \
+    mkdir -p /opt/d3-render; cd /opt/d3-render; npm init -y >/dev/null; \
+    npm install --omit=dev --no-audit --no-fund d3@"${D3_VERSION}" jsdom@26.1.0; \
+    npm cache clean --force
+COPY mcp-d3-stdio.mjs /opt/mcp-d3-server/stdio.mjs
+COPY d3-svg.mjs /opt/d3-render/d3-svg.mjs
+RUN chmod -R a+rX /opt/mcp-d3-server /opt/d3-render \
+    && chmod 0755 /opt/d3-render/d3-svg.mjs \
+    && ln -s /opt/d3-render/d3-svg.mjs /usr/local/bin/d3-svg
 
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 
