@@ -1,3 +1,11 @@
+# PROJECT ARCHIVED
+
+roc 🪨 has not been discontinued, but I have taken it off from GitHub and away from being Apache 2.0. This is due to a need in the binary itself, in the capacity of what I need it to do, for me to be able to issue licenses, free licenses, to it, but I need to retain the source code for that moving forward. In the age of AI, you could just fork my repo and clone the work that I spent thousands of dollars and decades learning how to do. I have given you a preview of what Concert can do, and it's in a state right now that is fine, but it's your typical Claude project that wasn't even made with Claude Code but rather the web chat interface with me copy/pasting everything in piece by piece as I built it out from the ground up.
+
+Happy New Years Eve 🎉 🙌
+
+[Get Licensed roc 🪨](https://keyserver.yah.software/products/roc) 
+
 <div align="center">
 
 # roc
